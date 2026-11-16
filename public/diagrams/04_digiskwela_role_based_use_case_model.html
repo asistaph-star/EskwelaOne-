@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Figure 4: DigiSkwela Role-Based Use Case Model across Administrative & Pedagogical Personas</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f1f5f9;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    max-width: 1280px;
+    width: 100%;
+  }
+  .header {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #5b1019;
+    padding-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #5b1019;
+  }
+  .badge {
+    background: #fdf2f8;
+    color: #9d174d;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid #fbcfe8;
+  }
+  .svg-wrap {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  svg {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+  }
+  .actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #5b1019;
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="title">Figure 4: DigiSkwela Role-Based Use Case Model across Administrative & Pedagogical Personas</div>
+      <div class="badge">Calulut Integrated School • DigiSkwela</div>
+    </div>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 740 250" width="100%" height="240" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="740" height="250" fill="#ffffff" rx="6" stroke="#cbd5e1" stroke-width="1"/>
+
+      <!-- ACTOR ICONS & LABELS (LEFT & RIGHT) -->
+      <!-- Left Actors -->
+      <g transform="translate(15, 25)">
+        <circle cx="15" cy="15" r="10" fill="#5b1019"/>
+        <text x="32" y="19" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#5b1019">Principal</text>
+
+        <circle cx="15" cy="65" r="10" fill="#b45309"/>
+        <text x="32" y="69" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#b45309">Teacher / Adviser</text>
+
+        <circle cx="15" cy="115" r="10" fill="#0284c7"/>
+        <text x="32" y="119" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#0284c7">Student / Parent</text>
+
+        <circle cx="15" cy="165" r="10" fill="#059669"/>
+        <text x="32" y="169" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#059669">Registrar</text>
+      </g>
+
+      <!-- Right Actors -->
+      <g transform="translate(610, 25)">
+        <circle cx="105" cy="15" r="10" fill="#4338ca"/>
+        <text x="90" y="19" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#4338ca" text-anchor="end">IT Administrator</text>
+
+        <circle cx="105" cy="65" r="10" fill="#e11d48"/>
+        <text x="90" y="69" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#e11d48" text-anchor="end">School Nurse</text>
+
+        <circle cx="105" cy="115" r="10" fill="#7c3aed"/>
+        <text x="90" y="119" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#7c3aed" text-anchor="end">Guidance Counselor</text>
+
+        <circle cx="105" cy="165" r="10" fill="#0f766e"/>
+        <text x="90" y="169" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#0f766e" text-anchor="end">Gate Guard</text>
+      </g>
+
+      <!-- USE CASES (ELLIPSES) IN THE CENTER -->
+      <g transform="translate(180, 15)">
+        <!-- UC1: Gradebook -->
+        <rect x="0" y="0" width="170" height="26" rx="13" fill="#fdf2f8" stroke="#db2777" stroke-width="1.2"/>
+        <text x="85" y="17" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#9d174d" text-anchor="middle">Encode Grades &amp; Transmute</text>
+
+        <!-- UC2: SF2 Attendance -->
+        <rect x="200" y="0" width="170" height="26" rx="13" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+        <text x="285" y="17" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#1e40af" text-anchor="middle">Reconcile Daily Roll Call &amp; SF2</text>
+
+        <!-- UC3: SF9 Release -->
+        <rect x="0" y="45" width="170" height="26" rx="13" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="85" y="62" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#b45309" text-anchor="middle">Authorize &amp; Issue SF9 Report Cards</text>
+
+        <!-- UC4: Permanent Records -->
+        <rect x="200" y="45" width="170" height="26" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+        <text x="285" y="62" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#047857" text-anchor="middle">Manage SF10 &amp; Transcripts</text>
+
+        <!-- UC5: Health & SF8 -->
+        <rect x="0" y="90" width="170" height="26" rx="13" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2"/>
+        <text x="85" y="107" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#be123c" text-anchor="middle">Compute BMI &amp; Clinic Logs (SF8)</text>
+
+        <!-- UC6: Behavioral & Counseling -->
+        <rect x="200" y="90" width="170" height="26" rx="13" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.2"/>
+        <text x="285" y="107" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#6d28d9" text-anchor="middle">Track Referrals &amp; Good Moral</text>
+
+        <!-- UC7: Gate RFID -->
+        <rect x="0" y="135" width="170" height="26" rx="13" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.2"/>
+        <text x="85" y="152" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#0f766e" text-anchor="middle">RFID Tap &amp; Kiosk Headcount</text>
+
+        <!-- UC8: View Grades & Docs -->
+        <rect x="200" y="135" width="170" height="26" rx="13" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.2"/>
+        <text x="285" y="152" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#0369a1" text-anchor="middle">View Grades &amp; Request Certificates</text>
+
+        <!-- UC9: IT Admin Controls -->
+        <rect x="100" y="180" width="170" height="26" rx="13" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2"/>
+        <text x="185" y="197" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#4338ca" text-anchor="middle">RBAC, Backups &amp; Audit Logs</text>
+      </g>
+
+      <!-- CONNECTIONS -->
+      <!-- Principal to SF9 Release -->
+      <path d="M 75 40 L 180 60" stroke="#5b1019" stroke-width="1.2"/>
+      <!-- Teacher to Gradebook & SF2 -->
+      <path d="M 105 85 L 180 30 M 105 85 L 380 30" stroke="#b45309" stroke-width="1.2"/>
+      <!-- Student to View Grades -->
+      <path d="M 100 135 L 380 150" stroke="#0284c7" stroke-width="1.2"/>
+      <!-- Registrar to SF10 -->
+      <path d="M 75 185 L 380 75" stroke="#059669" stroke-width="1.2"/>
+      <!-- Nurse to SF8 -->
+      <path d="M 640 90 L 350 105" stroke="#e11d48" stroke-width="1.2"/>
+      <!-- Guidance to Counseling -->
+      <path d="M 625 140 L 550 105" stroke="#7c3aed" stroke-width="1.2"/>
+      <!-- Gate Guard to RFID -->
+      <path d="M 640 190 L 350 150" stroke="#0f766e" stroke-width="1.2"/>
+      <!-- IT Admin to UC9 -->
+      <path d="M 630 40 L 450 190" stroke="#4338ca" stroke-width="1.2"/>
+    </svg>
+    </div>
+    <div class="actions">
+      <a class="btn" href="04_digiskwela_role_based_use_case_model.svg" download>⬇ Download SVG (Vector)</a>
+      <a class="btn btn-secondary" href="04_digiskwela_role_based_use_case_model.png" download>⬇ Download PNG (High-Res)</a>
+      <a class="btn btn-secondary" href="index.html">View All Diagrams</a>
+    </div>
+  </div>
+</body>
+</html>

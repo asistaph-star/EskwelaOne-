@@ -1,0 +1,75 @@
+erDiagram
+    USERS ||--o{ USER_ROLES : "has"
+    ROLES ||--o{ USER_ROLES : "assigned_to"
+    ROLES ||--o{ ROLE_PERMISSIONS : "contains"
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : "granted_via"
+    
+    USERS ||--o| STUDENTS : "identifies"
+    USERS ||--o| TEACHERS : "identifies"
+    
+    ACADEMIC_YEARS ||--o{ TERMS : "divided_into"
+    ACADEMIC_YEARS ||--o{ SECTIONS : "contains"
+    
+    SECTIONS ||--o{ ENROLLMENTS : "enrolls"
+    STUDENTS ||--o{ ENROLLMENTS : "belongs_to"
+    
+    TEACHERS ||--o{ SECTIONS : "advises"
+    TEACHERS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "teaches"
+    SUBJECTS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "assigned_in"
+    SECTIONS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "scheduled_in"
+    
+    TEACHER_SUBJECT_ASSIGNMENTS ||--o{ GRADEBOOKS : "manages"
+    TERMS ||--o{ GRADEBOOKS : "applies_to"
+    GRADEBOOKS ||--o{ GRADEBOOK_COLUMNS : "defines"
+    GRADEBOOK_COLUMNS ||--o{ GRADE_ENTRIES : "records"
+    ENROLLMENTS ||--o{ GRADE_ENTRIES : "scored_for"
+    
+    STUDENTS ||--o{ GRADES : "receives"
+    SUBJECTS ||--o{ GRADES : "evaluated_in"
+    TERMS ||--o{ GRADES : "computed_in"
+    
+    STUDENTS ||--o{ SF9_ISSUANCES : "issued"
+    STUDENTS ||--o{ DAILY_ATTENDANCE : "logged"
+    STUDENTS ||--o{ CLINIC_VISITS : "attends"
+    STUDENTS ||--o{ BEHAVIOR_LOGS : "reported_in"
+
+    USERS {
+        string id PK
+        string school_id UK
+        string email UK
+        string password_hash
+        string first_name
+        string last_name
+        string status
+    }
+    STUDENTS {
+        string id PK
+        string user_id FK
+        string lrn UK "Encrypted AES-256"
+        string grade_level
+        string gender
+    }
+    TEACHERS {
+        string id PK
+        string user_id FK
+        string employee_id UK
+        string department
+    }
+    GRADES {
+        string id PK
+        string student_id FK
+        string subject_id FK
+        string term
+        float written_work
+        float performance_task
+        float term_assessment
+        int published_term_grade
+    }
+    DAILY_ATTENDANCE {
+        string id PK
+        string student_id FK
+        date date
+        string status
+        time time_in
+        time time_out
+    }

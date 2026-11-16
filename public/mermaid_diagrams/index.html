@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DigiSkwela Official Mermaid Architecture & Design Diagrams</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --card-bg: #111827;
+    --card-border: #1f2937;
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #f43f5e;
+    --accent-hover: #e11d48;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 30px 20px 60px;
+  }
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .hero-banner {
+    background: linear-gradient(135deg, #4c0519 0%, #1c0209 100%);
+    border: 1px solid #881337;
+    border-radius: 14px;
+    padding: 30px 36px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+  .hero-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .hero-subtitle {
+    color: #fbcfe8;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .btn-zip {
+    background: #facc15;
+    color: #422006;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-zip:hover {
+    transform: translateY(-2px);
+    background: #fde047;
+  }
+  .diagram-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .diagram-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .diagram-header {
+    background: #0f172a;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .diagram-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .badge {
+    background: #1e293b;
+    color: #38bdf8;
+    border: 1px solid #0284c7;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+  .render-area {
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    background: #0d1117;
+    overflow-x: auto;
+    min-height: 250px;
+  }
+  .mermaid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .mermaid svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  .diagram-footer {
+    background: #0f172a;
+    border-top: 1px solid var(--card-border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .action-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: filter 0.15s;
+  }
+  .btn-action:hover { filter: brightness(1.15); }
+  .btn-png-dark { background: #3b82f6; color: white; }
+  .btn-png-light { background: #0284c7; color: white; }
+  .btn-svg { background: #10b981; color: white; }
+  .btn-code { background: #475569; color: white; }
+</style>
+<script src="mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      darkMode: true,
+      background: '#0d1117',
+      mainBkg: '#161b22',
+      nodeBorder: '#30363d',
+      textColor: '#c9d1d9',
+      lineColor: '#8b949e',
+      primaryColor: '#21262d',
+      primaryTextColor: '#c9d1d9',
+      primaryBorderColor: '#30363d',
+      secondaryColor: '#161b22',
+      tertiaryColor: '#0d1117'
+    },
+    flowchart: {
+      useMaxWidth: false,
+      htmlLabels: true,
+      curve: 'basis'
+    },
+    er: {
+      useMaxWidth: false
+    }
+  });
+
+  // Client-side instant SVG download function
+  function downloadDiagramSvg(diagramId, filename) {
+    const card = document.getElementById(diagramId);
+    if (!card) return;
+    const svgEl = card.querySelector('svg');
+    if (!svgEl) { alert('Diagram still rendering, please wait 1 second.'); return; }
+    const svgData = new XMLSerializer().serializeToString(svgEl);
+    const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Client-side high-res PNG download function
+  function downloadDiagramPng(diagramId, filename) {
+    const card = document.getElementById(diagramId);
+    if (!card) return;
+    const svgEl = card.querySelector('svg');
+    if (!svgEl) { alert('Diagram still rendering, please wait 1 second.'); return; }
+    
+    const svgData = new XMLSerializer().serializeToString(svgEl);
+    const canvas = document.createElement('canvas');
+    const bbox = svgEl.getBoundingClientRect();
+    const scale = 2; // High-res 2x
+    canvas.width = (bbox.width || 1200) * scale;
+    canvas.height = (bbox.height || 800) * scale;
+    const ctx = canvas.getContext('2d');
+    
+    // Fill dark background
+    ctx.fillStyle = '#0d1117';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const img = new Image();
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    
+    img.onload = function() {
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      const pngUrl = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = pngUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+    img.src = url;
+  }
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-banner">
+      <div>
+        <div class="hero-title">📊 DigiSkwela Official Mermaid Diagrams</div>
+        <div class="hero-subtitle">Calulut Integrated School • System Architecture, Relational ERD, Data Flow DFD, & Use Case Model</div>
+      </div>
+      <a class="btn-zip" href="DigiSkwela_All_Mermaid_Diagrams.zip" download>📦 Download All Diagrams (.ZIP)</a>
+    </div>
+
+    <div class="diagram-grid">
+      
+        <div class="diagram-card" id="01_system_architecture">
+          <div class="diagram-header">
+            <span class="diagram-title">Figure 1: DigiSkwela Enterprise Multi-Tier System Architecture Diagram</span>
+            <span class="badge">Architecture</span>
+          </div>
+          <div class="render-area">
+            <pre class="mermaid">
+flowchart TD
+    subgraph Clients["Client Tier (Web & Hardware)"]
+        Browser["Desktop & Mobile Browsers<br/>(React 18 + Vite SPA)"]
+        GateKiosk["Gate Attendance Terminal<br/>(USB RFID Card Reader)"]
+    end
+
+    subgraph Edge["Reverse Proxy & Edge Network"]
+        CF["Cloudflare DNS & SSL<br/>(DDoS Protection & CDN)"]
+        Nginx["Nginx Reverse Proxy (Hostinger KVM 2)<br/>SSL Termination / Security Headers"]
+    end
+
+    subgraph AppServer["Application Tier (Node.js & Express 5)"]
+        AppRoutes["REST API Layer<br/>(/api/auth, /api/academic, /api/attendance)"]
+        AuthMiddleware["Security & Auth Guard<br/>(JWT, RBAC Permissions, Rate Limiting)"]
+        DocService["Secure Document Streamer<br/>(Short-Lived Signed JWT Tokens)"]
+        GradingEngine["DepEd 008/015 Grading Engine<br/>(Transmutation & Rounding)"]
+    end
+
+    subgraph DataTier["Data & Storage Tier"]
+        DB[(PostgreSQL 17 Database<br/>AES-256-GCM Encrypted Fields)]
+        LocalMedia["Encrypted Local Disk<br/>(/var/data/storage/documents)"]
+        CloudR2[("Cloudflare R2 Object Storage<br/>(Encrypted Off-Site Nightly Backups)")]
+    end
+
+    Browser -->|HTTPS / Port 443| CF
+    GateKiosk -->|HTTPS / RFID Taps| CF
+    CF --> Nginx
+    Nginx -->|Proxy Pass / Port 4000| AppRoutes
+    AppRoutes --> AuthMiddleware
+    AuthMiddleware --> GradingEngine
+    AuthMiddleware --> DocService
+    GradingEngine --> DB
+    DocService --> LocalMedia
+    DB -.->|Nightly Gzip Backup| CloudR2
+            </pre>
+          </div>
+          <div class="diagram-footer">
+            <span style="font-size: 11px; color: var(--text-muted);">Exact Mermaid source as rendered in DigiSkwela technical report</span>
+            <div class="action-group">
+              <button class="btn-action btn-png-dark" onclick="downloadDiagramPng('01_system_architecture', '01_system_architecture_dark.png')">⬇ Download PNG (Dark)</button>
+              <a class="btn-action btn-png-light" href="01_system_architecture_light.png" download="01_system_architecture_light.png">⬇ Download PNG (Light)</a>
+              <button class="btn-action btn-svg" onclick="downloadDiagramSvg('01_system_architecture', '01_system_architecture.svg')">⬇ Download SVG (Vector)</button>
+              <a class="btn-action btn-code" href="01_system_architecture.mmd" download="01_system_architecture.mmd">📝 Raw .MMD Code</a>
+            </div>
+          </div>
+        </div>
+      
+        <div class="diagram-card" id="02_entity_relationship_diagram">
+          <div class="diagram-header">
+            <span class="diagram-title">Figure 2: DigiSkwela Normalized Relational Schema & Constraints (ERD)</span>
+            <span class="badge">Database Schema</span>
+          </div>
+          <div class="render-area">
+            <pre class="mermaid">
+erDiagram
+    USERS ||--o{ USER_ROLES : "has"
+    ROLES ||--o{ USER_ROLES : "assigned_to"
+    ROLES ||--o{ ROLE_PERMISSIONS : "contains"
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : "granted_via"
+    
+    USERS ||--o| STUDENTS : "identifies"
+    USERS ||--o| TEACHERS : "identifies"
+    
+    ACADEMIC_YEARS ||--o{ TERMS : "divided_into"
+    ACADEMIC_YEARS ||--o{ SECTIONS : "contains"
+    
+    SECTIONS ||--o{ ENROLLMENTS : "enrolls"
+    STUDENTS ||--o{ ENROLLMENTS : "belongs_to"
+    
+    TEACHERS ||--o{ SECTIONS : "advises"
+    TEACHERS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "teaches"
+    SUBJECTS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "assigned_in"
+    SECTIONS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "scheduled_in"
+    
+    TEACHER_SUBJECT_ASSIGNMENTS ||--o{ GRADEBOOKS : "manages"
+    TERMS ||--o{ GRADEBOOKS : "applies_to"
+    GRADEBOOKS ||--o{ GRADEBOOK_COLUMNS : "defines"
+    GRADEBOOK_COLUMNS ||--o{ GRADE_ENTRIES : "records"
+    ENROLLMENTS ||--o{ GRADE_ENTRIES : "scored_for"
+    
+    STUDENTS ||--o{ GRADES : "receives"
+    SUBJECTS ||--o{ GRADES : "evaluated_in"
+    TERMS ||--o{ GRADES : "computed_in"
+    
+    STUDENTS ||--o{ SF9_ISSUANCES : "issued"
+    STUDENTS ||--o{ DAILY_ATTENDANCE : "logged"
+    STUDENTS ||--o{ CLINIC_VISITS : "attends"
+    STUDENTS ||--o{ BEHAVIOR_LOGS : "reported_in"
+
+    USERS {
+        string id PK
+        string school_id UK
+        string email UK
+        string password_hash
+        string first_name
+        string last_name
+        string status
+    }
+    STUDENTS {
+        string id PK
+        string user_id FK
+        string lrn UK "Encrypted AES-256"
+        string grade_level
+        string gender
+    }
+    TEACHERS {
+        string id PK
+        string user_id FK
+        string employee_id UK
+        string department
+    }
+    GRADES {
+        string id PK
+        string student_id FK
+        string subject_id FK
+        string term
+        float written_work
+        float performance_task
+        float term_assessment
+        int published_term_grade
+    }
+    DAILY_ATTENDANCE {
+        string id PK
+        string student_id FK
+        date date
+        string status
+        time time_in
+        time time_out
+    }
+            </pre>
+          </div>
+          <div class="diagram-footer">
+            <span style="font-size: 11px; color: var(--text-muted);">Exact Mermaid source as rendered in DigiSkwela technical report</span>
+            <div class="action-group">
+              <button class="btn-action btn-png-dark" onclick="downloadDiagramPng('02_entity_relationship_diagram', '02_entity_relationship_diagram_dark.png')">⬇ Download PNG (Dark)</button>
+              <a class="btn-action btn-png-light" href="02_entity_relationship_diagram_light.png" download="02_entity_relationship_diagram_light.png">⬇ Download PNG (Light)</a>
+              <button class="btn-action btn-svg" onclick="downloadDiagramSvg('02_entity_relationship_diagram', '02_entity_relationship_diagram.svg')">⬇ Download SVG (Vector)</button>
+              <a class="btn-action btn-code" href="02_entity_relationship_diagram.mmd" download="02_entity_relationship_diagram.mmd">📝 Raw .MMD Code</a>
+            </div>
+          </div>
+        </div>
+      
+        <div class="diagram-card" id="03_data_flow_diagram_dfd_l1">
+          <div class="diagram-header">
+            <span class="diagram-title">Figure 3: DigiSkwela Data Flow Diagram Level 1 (DFD) — Real-Time Pipelines</span>
+            <span class="badge">Process Pipeline</span>
+          </div>
+          <div class="render-area">
+            <pre class="mermaid">
+flowchart LR
+    Student((Student))
+    Teacher((Teacher))
+    GateCard[RFID Card / Guard]
+    Principal((Principal))
+
+    P1[1.0 Authentication & Session]
+    P2[2.0 Attendance & Gate Scan]
+    P3[3.0 Grade Encoding & Transmutation]
+    P4[4.0 SF9 Generation & Cryptographic Release]
+
+    D1[(Users & Roles)]
+    D2[(Attendance Logs)]
+    D3[(Gradebooks & Ledgers)]
+    D4[(Official SF9 Issuances)]
+
+    Student -->|LRN + Password| P1
+    Teacher -->|School ID + Password| P1
+    P1 <-->|Verify Credentials & Permissions| D1
+
+    GateCard -->|Scan RFID Card| P2
+    P2 -->|Log Entry / Exit Timestamp| D2
+
+    Teacher -->|Raw Activity & Exam Scores| P3
+    P3 -->|Store Raw Entries & Compute Transmutation| D3
+
+    D3 -->|Consolidated Term Averages| P4
+    Principal -->|Authorize & Cryptographically Sign Release| P4
+    P4 -->|Write SHA-256 Stamped SF9 Record| D4
+    D4 -->|Stream Private Authenticated PDF| Student
+            </pre>
+          </div>
+          <div class="diagram-footer">
+            <span style="font-size: 11px; color: var(--text-muted);">Exact Mermaid source as rendered in DigiSkwela technical report</span>
+            <div class="action-group">
+              <button class="btn-action btn-png-dark" onclick="downloadDiagramPng('03_data_flow_diagram_dfd_l1', '03_data_flow_diagram_dfd_l1_dark.png')">⬇ Download PNG (Dark)</button>
+              <a class="btn-action btn-png-light" href="03_data_flow_diagram_dfd_l1_light.png" download="03_data_flow_diagram_dfd_l1_light.png">⬇ Download PNG (Light)</a>
+              <button class="btn-action btn-svg" onclick="downloadDiagramSvg('03_data_flow_diagram_dfd_l1', '03_data_flow_diagram_dfd_l1.svg')">⬇ Download SVG (Vector)</button>
+              <a class="btn-action btn-code" href="03_data_flow_diagram_dfd_l1.mmd" download="03_data_flow_diagram_dfd_l1.mmd">📝 Raw .MMD Code</a>
+            </div>
+          </div>
+        </div>
+      
+        <div class="diagram-card" id="04_role_based_use_case_model">
+          <div class="diagram-header">
+            <span class="diagram-title">Figure 4: DigiSkwela Role-Based Use Case Model across All 8 Roles</span>
+            <span class="badge">Behavioral Use Case</span>
+          </div>
+          <div class="render-area">
+            <pre class="mermaid">
+flowchart TD
+    subgraph Actors
+        T[Teacher / Class Adviser]
+        P[Principal]
+        R[Registrar]
+        N[School Nurse]
+        G[Guidance Counselor]
+        S[Student]
+        O[Gate Operator]
+        A[IT Administrator]
+    end
+
+    subgraph UseCases["DigiSkwela Core Use Cases"]
+        UC1[Encode Raw Scores & Compute Grades]
+        UC2[Reconcile Daily Attendance & Generate SF2]
+        UC3[Authorize & Release Official SF9 Progress Cards]
+        UC4[Manage Student Records & Form 137 / SF10]
+        UC5[Log Clinic Visits & Compute SF8 BMI Metrics]
+        UC6[Track Behavioral Referrals & Good Moral Approval]
+        UC7[RFID Tap Scanning & Visual Verification]
+        UC8[View Grades, Attendance & Request Documents]
+        UC9[Manage Users, Roles, Backups & Audit Logs]
+    end
+
+    T --> UC1
+    T --> UC2
+    P --> UC3
+    R --> UC4
+    N --> UC5
+    G --> UC6
+    O --> UC7
+    S --> UC8
+    A --> UC9
+            </pre>
+          </div>
+          <div class="diagram-footer">
+            <span style="font-size: 11px; color: var(--text-muted);">Exact Mermaid source as rendered in DigiSkwela technical report</span>
+            <div class="action-group">
+              <button class="btn-action btn-png-dark" onclick="downloadDiagramPng('04_role_based_use_case_model', '04_role_based_use_case_model_dark.png')">⬇ Download PNG (Dark)</button>
+              <a class="btn-action btn-png-light" href="04_role_based_use_case_model_light.png" download="04_role_based_use_case_model_light.png">⬇ Download PNG (Light)</a>
+              <button class="btn-action btn-svg" onclick="downloadDiagramSvg('04_role_based_use_case_model', '04_role_based_use_case_model.svg')">⬇ Download SVG (Vector)</button>
+              <a class="btn-action btn-code" href="04_role_based_use_case_model.mmd" download="04_role_based_use_case_model.mmd">📝 Raw .MMD Code</a>
+            </div>
+          </div>
+        </div>
+      
+    </div>
+  </div>
+</body>
+</html>

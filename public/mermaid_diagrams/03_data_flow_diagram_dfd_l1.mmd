@@ -1,0 +1,30 @@
+flowchart LR
+    Student((Student))
+    Teacher((Teacher))
+    GateCard[RFID Card / Guard]
+    Principal((Principal))
+
+    P1[1.0 Authentication & Session]
+    P2[2.0 Attendance & Gate Scan]
+    P3[3.0 Grade Encoding & Transmutation]
+    P4[4.0 SF9 Generation & Cryptographic Release]
+
+    D1[(Users & Roles)]
+    D2[(Attendance Logs)]
+    D3[(Gradebooks & Ledgers)]
+    D4[(Official SF9 Issuances)]
+
+    Student -->|LRN + Password| P1
+    Teacher -->|School ID + Password| P1
+    P1 <-->|Verify Credentials & Permissions| D1
+
+    GateCard -->|Scan RFID Card| P2
+    P2 -->|Log Entry / Exit Timestamp| D2
+
+    Teacher -->|Raw Activity & Exam Scores| P3
+    P3 -->|Store Raw Entries & Compute Transmutation| D3
+
+    D3 -->|Consolidated Term Averages| P4
+    Principal -->|Authorize & Cryptographically Sign Release| P4
+    P4 -->|Write SHA-256 Stamped SF9 Record| D4
+    D4 -->|Stream Private Authenticated PDF| Student
