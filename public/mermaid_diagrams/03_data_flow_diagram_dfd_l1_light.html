@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Figure 3: DigiSkwela Data Flow Diagram Level 1 (DFD) — Real-Time Pipelines (Light Theme)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+  .container {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    max-width: 1400px;
+    width: 100%;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #881337;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #881337;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 14px;
+  }
+  .diagram-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    overflow-x: auto;
+  }
+  .mermaid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .mermaid svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+</style>
+<script src="mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+      darkMode: false,
+      background: '#f8fafc',
+      mainBkg: '#ffffff',
+      nodeBorder: '#94a3b8',
+      textColor: '#1e293b',
+      lineColor: '#475569',
+      primaryColor: '#f1f5f9',
+      primaryTextColor: '#0f172a',
+      primaryBorderColor: '#cbd5e1',
+      secondaryColor: '#e0f2fe',
+      tertiaryColor: '#f8fafc'
+    },
+    flowchart: {
+      useMaxWidth: false,
+      htmlLabels: true,
+      curve: 'basis'
+    },
+    er: {
+      useMaxWidth: false
+    }
+  });
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">Figure 3: DigiSkwela Data Flow Diagram Level 1 (DFD) — Real-Time Pipelines</div>
+      <div class="meta">Calulut Integrated School • Process Pipeline</div>
+    </div>
+    <div class="diagram-wrapper">
+      <pre class="mermaid">
+flowchart LR
+    Student((Student))
+    Teacher((Teacher))
+    GateCard[RFID Card / Guard]
+    Principal((Principal))
+
+    P1[1.0 Authentication & Session]
+    P2[2.0 Attendance & Gate Scan]
+    P3[3.0 Grade Encoding & Transmutation]
+    P4[4.0 SF9 Generation & Cryptographic Release]
+
+    D1[(Users & Roles)]
+    D2[(Attendance Logs)]
+    D3[(Gradebooks & Ledgers)]
+    D4[(Official SF9 Issuances)]
+
+    Student -->|LRN + Password| P1
+    Teacher -->|School ID + Password| P1
+    P1 <-->|Verify Credentials & Permissions| D1
+
+    GateCard -->|Scan RFID Card| P2
+    P2 -->|Log Entry / Exit Timestamp| D2
+
+    Teacher -->|Raw Activity & Exam Scores| P3
+    P3 -->|Store Raw Entries & Compute Transmutation| D3
+
+    D3 -->|Consolidated Term Averages| P4
+    Principal -->|Authorize & Cryptographically Sign Release| P4
+    P4 -->|Write SHA-256 Stamped SF9 Record| D4
+    D4 -->|Stream Private Authenticated PDF| Student
+      </pre>
+    </div>
+  </div>
+</body>
+</html>

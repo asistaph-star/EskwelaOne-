@@ -1,0 +1,33 @@
+flowchart TD
+    subgraph Actors
+        T[Teacher / Class Adviser]
+        P[Principal]
+        R[Registrar]
+        N[School Nurse]
+        G[Guidance Counselor]
+        S[Student]
+        O[Gate Operator]
+        A[IT Administrator]
+    end
+
+    subgraph UseCases["DigiSkwela Core Use Cases"]
+        UC1[Encode Raw Scores & Compute Grades]
+        UC2[Reconcile Daily Attendance & Generate SF2]
+        UC3[Authorize & Release Official SF9 Progress Cards]
+        UC4[Manage Student Records & Form 137 / SF10]
+        UC5[Log Clinic Visits & Compute SF8 BMI Metrics]
+        UC6[Track Behavioral Referrals & Good Moral Approval]
+        UC7[RFID Tap Scanning & Visual Verification]
+        UC8[View Grades, Attendance & Request Documents]
+        UC9[Manage Users, Roles, Backups & Audit Logs]
+    end
+
+    T --> UC1
+    T --> UC2
+    P --> UC3
+    R --> UC4
+    N --> UC5
+    G --> UC6
+    O --> UC7
+    S --> UC8
+    A --> UC9

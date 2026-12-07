@@ -1,0 +1,136 @@
+<svg viewBox="0 0 740 310" width="100%" height="300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="740" height="310" fill="#ffffff" rx="6" stroke="#cbd5e1" stroke-width="1"/>
+
+      <!-- USER ENTITY -->
+      <g transform="translate(15, 20)">
+        <rect x="0" y="0" width="105" height="120" rx="4" fill="#ffffff" stroke="#5b1019" stroke-width="1.5"/>
+        <rect x="0" y="0" width="105" height="18" rx="4" fill="#5b1019"/>
+        <text x="52" y="13" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">USERS</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">UK  school_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    first_name</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    last_name</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    password_hash</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    status (active)</text>
+        <text x="6" y="110" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    created_at</text>
+      </g>
+
+      <!-- STUDENT ENTITY -->
+      <g transform="translate(150, 20)">
+        <rect x="0" y="0" width="115" height="120" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+        <rect x="0" y="0" width="115" height="18" rx="4" fill="#0284c7"/>
+        <text x="57" y="13" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">STUDENTS</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  user_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">UK  lrn (Encrypted)</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    grade_level (10)</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    gender</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    guardian_phone</text>
+        <text x="6" y="110" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    lrn_hash</text>
+      </g>
+
+      <!-- SECTION ENTITY -->
+      <g transform="translate(295, 20)">
+        <rect x="0" y="0" width="115" height="120" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+        <rect x="0" y="0" width="115" height="18" rx="4" fill="#059669"/>
+        <text x="57" y="13" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">SECTIONS</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  academic_year_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  adviser_id</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    name (Rizal/Boni)</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    grade_level</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    adviser_name</text>
+        <text x="6" y="110" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    created_at</text>
+      </g>
+
+      <!-- ENROLLMENT ENTITY -->
+      <g transform="translate(440, 20)">
+        <rect x="0" y="0" width="115" height="120" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+        <rect x="0" y="0" width="115" height="18" rx="4" fill="#d97706"/>
+        <text x="57" y="13" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">ENROLLMENTS</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  student_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  section_id</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  academic_year_id</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    status (Enrolled)</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    start_date</text>
+        <text x="6" y="110" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    end_date</text>
+      </g>
+
+      <!-- GRADEBOOK ENTITY -->
+      <g transform="translate(585, 20)">
+        <rect x="0" y="0" width="135" height="120" rx="4" fill="#ffffff" stroke="#9333ea" stroke-width="1.5"/>
+        <rect x="0" y="0" width="135" height="18" rx="4" fill="#9333ea"/>
+        <text x="67" y="13" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">GRADEBOOKS</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  assignment_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  term_id</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    status (Published)</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    version (1)</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    created_at</text>
+        <text x="6" y="110" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    updated_at</text>
+      </g>
+
+      <!-- SECOND ROW: ATTENDANCE, GRADES, CLINIC, SF9 -->
+      <!-- ATTENDANCE -->
+      <g transform="translate(15, 170)">
+        <rect x="0" y="0" width="125" height="110" rx="4" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+        <rect x="0" y="0" width="125" height="18" rx="4" fill="#0891b2"/>
+        <text x="62" y="13" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#ffffff" text-anchor="middle">DAILY_ATTENDANCE</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  student_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    date (YYYY-MM-DD)</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    time_in / time_out</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    status (present/late)</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    terminal_id (RFID)</text>
+      </g>
+
+      <!-- PUBLISHED GRADES -->
+      <g transform="translate(170, 170)">
+        <rect x="0" y="0" width="135" height="110" rx="4" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+        <rect x="0" y="0" width="135" height="18" rx="4" fill="#e11d48"/>
+        <text x="67" y="13" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#ffffff" text-anchor="middle">GRADES (PUBLISHED)</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  student_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  subject_id</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    term (T1, T2, T3)</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#b45309">    published_term_grade</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    published_at</text>
+      </g>
+
+      <!-- CLINIC VISITS -->
+      <g transform="translate(335, 170)">
+        <rect x="0" y="0" width="125" height="110" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+        <rect x="0" y="0" width="125" height="18" rx="4" fill="#16a34a"/>
+        <text x="62" y="13" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#ffffff" text-anchor="middle">CLINIC_VISITS (SF8)</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  student_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    height_cm / weight_kg</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    bmi_value / status</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    treatment_notes</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    Encrypted AES-256</text>
+      </g>
+
+      <!-- SF9 ISSUANCE -->
+      <g transform="translate(490, 170)">
+        <rect x="0" y="0" width="145" height="110" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+        <rect x="0" y="0" width="145" height="18" rx="4" fill="#4f46e5"/>
+        <text x="72" y="13" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#ffffff" text-anchor="middle">SF9_ISSUANCES</text>
+        <text x="6" y="32" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#b91c1c">PK  id</text>
+        <text x="6" y="45" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="700" fill="#2563eb">FK  student_id</text>
+        <text x="6" y="58" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    published_term</text>
+        <text x="6" y="71" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    pdf_sha256 (64 hex)</text>
+        <text x="6" y="84" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#0f172a">    status (Official/Draft)</text>
+        <text x="6" y="97" font-family="'Segoe UI', sans-serif" font-size="6.5" fill="#64748b">    adviser_signed_at</text>
+      </g>
+
+      <!-- RELATIONSHIP LINES -->
+      <path d="M 120 75 L 150 75" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 265 75 L 295 75" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 410 75 L 440 75" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 555 75 L 585 75" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 207 140 L 207 170" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 77 140 L 77 170" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 397 140 L 397 170" stroke="#475569" stroke-width="1.5"/>
+      <path d="M 562 140 L 562 170" stroke="#475569" stroke-width="1.5"/>
+    </svg>

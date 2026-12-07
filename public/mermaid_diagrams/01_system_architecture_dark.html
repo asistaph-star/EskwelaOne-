@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Figure 1: DigiSkwela Enterprise Multi-Tier System Architecture Diagram (Dark Theme)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #18181b;
+    color: #f4f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+  .container {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    max-width: 1400px;
+    width: 100%;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #fb7185;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fda4af;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a1a1aa;
+    background: #3f3f46;
+    padding: 4px 10px;
+    border-radius: 14px;
+  }
+  .diagram-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    overflow-x: auto;
+  }
+  .mermaid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .mermaid svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+</style>
+<script src="mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      darkMode: true,
+      background: '#27272a',
+      mainBkg: '#1f2937',
+      nodeBorder: '#4b5563',
+      textColor: '#f9fafb',
+      lineColor: '#9ca3af',
+      primaryColor: '#374151',
+      primaryTextColor: '#f9fafb',
+      primaryBorderColor: '#4b5563',
+      secondaryColor: '#1e293b',
+      tertiaryColor: '#111827'
+    },
+    flowchart: {
+      useMaxWidth: false,
+      htmlLabels: true,
+      curve: 'basis'
+    },
+    er: {
+      useMaxWidth: false
+    }
+  });
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">Figure 1: DigiSkwela Enterprise Multi-Tier System Architecture Diagram</div>
+      <div class="meta">Calulut Integrated School • Architecture</div>
+    </div>
+    <div class="diagram-wrapper">
+      <pre class="mermaid">
+flowchart TD
+    subgraph Clients["Client Tier (Web & Hardware)"]
+        Browser["Desktop & Mobile Browsers<br/>(React 18 + Vite SPA)"]
+        GateKiosk["Gate Attendance Terminal<br/>(USB RFID Card Reader)"]
+    end
+
+    subgraph Edge["Reverse Proxy & Edge Network"]
+        CF["Cloudflare DNS & SSL<br/>(DDoS Protection & CDN)"]
+        Nginx["Nginx Reverse Proxy (Hostinger KVM 2)<br/>SSL Termination / Security Headers"]
+    end
+
+    subgraph AppServer["Application Tier (Node.js & Express 5)"]
+        AppRoutes["REST API Layer<br/>(/api/auth, /api/academic, /api/attendance)"]
+        AuthMiddleware["Security & Auth Guard<br/>(JWT, RBAC Permissions, Rate Limiting)"]
+        DocService["Secure Document Streamer<br/>(Short-Lived Signed JWT Tokens)"]
+        GradingEngine["DepEd 008/015 Grading Engine<br/>(Transmutation & Rounding)"]
+    end
+
+    subgraph DataTier["Data & Storage Tier"]
+        DB[(PostgreSQL 17 Database<br/>AES-256-GCM Encrypted Fields)]
+        LocalMedia["Encrypted Local Disk<br/>(/var/data/storage/documents)"]
+        CloudR2[("Cloudflare R2 Object Storage<br/>(Encrypted Off-Site Nightly Backups)")]
+    end
+
+    Browser -->|HTTPS / Port 443| CF
+    GateKiosk -->|HTTPS / RFID Taps| CF
+    CF --> Nginx
+    Nginx -->|Proxy Pass / Port 4000| AppRoutes
+    AppRoutes --> AuthMiddleware
+    AuthMiddleware --> GradingEngine
+    AuthMiddleware --> DocService
+    GradingEngine --> DB
+    DocService --> LocalMedia
+    DB -.->|Nightly Gzip Backup| CloudR2
+      </pre>
+    </div>
+  </div>
+</body>
+</html>

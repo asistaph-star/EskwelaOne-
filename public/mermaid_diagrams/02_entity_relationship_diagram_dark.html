@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Figure 2: DigiSkwela Normalized Relational Schema & Constraints (ERD) (Dark Theme)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #18181b;
+    color: #f4f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+  .container {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    max-width: 1500px;
+    width: 100%;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #fb7185;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fda4af;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a1a1aa;
+    background: #3f3f46;
+    padding: 4px 10px;
+    border-radius: 14px;
+  }
+  .diagram-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    overflow-x: auto;
+  }
+  .mermaid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .mermaid svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+</style>
+<script src="mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      darkMode: true,
+      background: '#27272a',
+      mainBkg: '#1f2937',
+      nodeBorder: '#4b5563',
+      textColor: '#f9fafb',
+      lineColor: '#9ca3af',
+      primaryColor: '#374151',
+      primaryTextColor: '#f9fafb',
+      primaryBorderColor: '#4b5563',
+      secondaryColor: '#1e293b',
+      tertiaryColor: '#111827'
+    },
+    flowchart: {
+      useMaxWidth: false,
+      htmlLabels: true,
+      curve: 'basis'
+    },
+    er: {
+      useMaxWidth: false
+    }
+  });
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">Figure 2: DigiSkwela Normalized Relational Schema & Constraints (ERD)</div>
+      <div class="meta">Calulut Integrated School • Database Schema</div>
+    </div>
+    <div class="diagram-wrapper">
+      <pre class="mermaid">
+erDiagram
+    USERS ||--o{ USER_ROLES : "has"
+    ROLES ||--o{ USER_ROLES : "assigned_to"
+    ROLES ||--o{ ROLE_PERMISSIONS : "contains"
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : "granted_via"
+    
+    USERS ||--o| STUDENTS : "identifies"
+    USERS ||--o| TEACHERS : "identifies"
+    
+    ACADEMIC_YEARS ||--o{ TERMS : "divided_into"
+    ACADEMIC_YEARS ||--o{ SECTIONS : "contains"
+    
+    SECTIONS ||--o{ ENROLLMENTS : "enrolls"
+    STUDENTS ||--o{ ENROLLMENTS : "belongs_to"
+    
+    TEACHERS ||--o{ SECTIONS : "advises"
+    TEACHERS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "teaches"
+    SUBJECTS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "assigned_in"
+    SECTIONS ||--o{ TEACHER_SUBJECT_ASSIGNMENTS : "scheduled_in"
+    
+    TEACHER_SUBJECT_ASSIGNMENTS ||--o{ GRADEBOOKS : "manages"
+    TERMS ||--o{ GRADEBOOKS : "applies_to"
+    GRADEBOOKS ||--o{ GRADEBOOK_COLUMNS : "defines"
+    GRADEBOOK_COLUMNS ||--o{ GRADE_ENTRIES : "records"
+    ENROLLMENTS ||--o{ GRADE_ENTRIES : "scored_for"
+    
+    STUDENTS ||--o{ GRADES : "receives"
+    SUBJECTS ||--o{ GRADES : "evaluated_in"
+    TERMS ||--o{ GRADES : "computed_in"
+    
+    STUDENTS ||--o{ SF9_ISSUANCES : "issued"
+    STUDENTS ||--o{ DAILY_ATTENDANCE : "logged"
+    STUDENTS ||--o{ CLINIC_VISITS : "attends"
+    STUDENTS ||--o{ BEHAVIOR_LOGS : "reported_in"
+
+    USERS {
+        string id PK
+        string school_id UK
+        string email UK
+        string password_hash
+        string first_name
+        string last_name
+        string status
+    }
+    STUDENTS {
+        string id PK
+        string user_id FK
+        string lrn UK "Encrypted AES-256"
+        string grade_level
+        string gender
+    }
+    TEACHERS {
+        string id PK
+        string user_id FK
+        string employee_id UK
+        string department
+    }
+    GRADES {
+        string id PK
+        string student_id FK
+        string subject_id FK
+        string term
+        float written_work
+        float performance_task
+        float term_assessment
+        int published_term_grade
+    }
+    DAILY_ATTENDANCE {
+        string id PK
+        string student_id FK
+        date date
+        string status
+        time time_in
+        time time_out
+    }
+      </pre>
+    </div>
+  </div>
+</body>
+</html>

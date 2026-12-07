@@ -1,0 +1,34 @@
+flowchart TD
+    subgraph Clients["Client Tier (Web & Hardware)"]
+        Browser["Desktop & Mobile Browsers<br/>(React 18 + Vite SPA)"]
+        GateKiosk["Gate Attendance Terminal<br/>(USB RFID Card Reader)"]
+    end
+
+    subgraph Edge["Reverse Proxy & Edge Network"]
+        CF["Cloudflare DNS & SSL<br/>(DDoS Protection & CDN)"]
+        Nginx["Nginx Reverse Proxy (Hostinger KVM 2)<br/>SSL Termination / Security Headers"]
+    end
+
+    subgraph AppServer["Application Tier (Node.js & Express 5)"]
+        AppRoutes["REST API Layer<br/>(/api/auth, /api/academic, /api/attendance)"]
+        AuthMiddleware["Security & Auth Guard<br/>(JWT, RBAC Permissions, Rate Limiting)"]
+        DocService["Secure Document Streamer<br/>(Short-Lived Signed JWT Tokens)"]
+        GradingEngine["DepEd 008/015 Grading Engine<br/>(Transmutation & Rounding)"]
+    end
+
+    subgraph DataTier["Data & Storage Tier"]
+        DB[(PostgreSQL 17 Database<br/>AES-256-GCM Encrypted Fields)]
+        LocalMedia["Encrypted Local Disk<br/>(/var/data/storage/documents)"]
+        CloudR2[("Cloudflare R2 Object Storage<br/>(Encrypted Off-Site Nightly Backups)")]
+    end
+
+    Browser -->|HTTPS / Port 443| CF
+    GateKiosk -->|HTTPS / RFID Taps| CF
+    CF --> Nginx
+    Nginx -->|Proxy Pass / Port 4000| AppRoutes
+    AppRoutes --> AuthMiddleware
+    AuthMiddleware --> GradingEngine
+    AuthMiddleware --> DocService
+    GradingEngine --> DB
+    DocService --> LocalMedia
+    DB -.->|Nightly Gzip Backup| CloudR2
